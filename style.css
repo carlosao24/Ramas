@@ -1,3 +1,139 @@
-body { font-family: sans-serif; background-color: #f4f4f4; color: #333; padding: 20px; }
-.comando { background: white; padding: 15px; margin-bottom: 10px; border-left: 5px solid #2ecc71; border-radius: 4px; }
-h1 { color: #2c3e50; }
+:root {
+    /* Paleta Evening Mix Neon */
+    --space-blue: rgba(10, 12, 41, 0.85); /* Fondo profundo con transparencia */
+    --neon-cyan: #00f3ff;
+    --neon-violet: #9d00ff;
+    --neon-sunset: #ff007a;
+    --cream-text: #F5F5DC;
+    
+    /* Configuración de imagen de fondo */
+    --bg-image: url('fondo.png'); /* <--- INSERTAR URL DE IMAGEN AQUÍ */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: #050714; /* Color de respaldo sólido */
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--cream-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 0 0 15px var(--neon-violet);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--neon-cyan);
+    margin: 0;
+}
+
+#contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* --- Componente de Tarjeta --- */
+
+.comando {
+    position: relative;
+    background: var(--space-blue);
+    border-radius: 15px;
+    padding: 2px; /* Espacio para que se vea el borde neón */
+    overflow: hidden; /* Corta el gradiente que sobresale */
+    border: 1px solid var(--neon-cyan); /* Borde inicial sólido */
+    transition: transform 0.3s ease;
+}
+
+.comando:hover {
+    transform: translateY(-5px);
+    border: 1px solid transparent; /* Oculta el borde sólido en hover */
+}
+
+/* Contenedor interno para el texto */
+.card-content {
+    background: var(--space-blue);
+    padding: 30px;
+    border-radius: 11px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    position: relative;
+}
+
+.comando h2 {
+    color: var(--neon-cyan);
+    margin-top: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- Animación de Borde Infinito --- */
+
+.comando::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: conic-gradient(
+        transparent, 
+        var(--neon-cyan), 
+        var(--neon-violet), 
+        var(--neon-sunset), 
+        transparent
+    );
+    top: -25%;
+    left: -25%;
+    animation: rotate 4s linear infinite;
+    opacity: 0; /* Oculto inicialmente */
+    transition: opacity 0.3s ease;
+}
+
+.comando:hover::before {
+    opacity: 1; /* Se activa en hover */
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Estilizado de Botones --- */
+
+.card-btn {
+    width: 25%; /* Especificación de ancho */
+    min-width: 100px; 
+    align-self: center; /* Centrado dentro de la caja */
+    padding: 10px;
+    font-size: 16px;
+    background: transparent;
+    border: 2px solid var(--neon-sunset);
+    color: var(--cream-text);
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    margin-top: auto; /* Empuja el botón al final */
+}
+
+.card-btn:hover {
+    background: var(--neon-sunset);
+    box-shadow: 0 0 20px var(--neon-sunset);
+    color: white;
+}

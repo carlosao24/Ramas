@@ -1,0 +1,14 @@
+Prompt para mejora:
+1. Actúa como un experto en Desarrollo Front-End y UX/UI especializado en interfaces futuristas.
+Necesito crear un componente de tarjeta (card) en HTML5 y CSS3 siguiendo estas especificaciones detalladas:
+
+Estética de Color (Paleta Evening Mix Neon): Utiliza los tonos de la paleta "Evening Mix" (azules profundos, violetas y ocasos) pero con una saturación tipo Neón. El fondo del contenedor debe ser un Azul Espacial profundo con un filtro de transparencia que permita ver una imagen de fondo (background-image).
+Efecto de Borde Animado (Borde Neón Celeste):
+En estado inicial, la caja debe tener un borde sólido fino color celeste neón.
+Al hacer hover, el borde debe activar una animación de "luz infinita" (un gradiente cónico o un pseudo-elemento que recorra todo el perímetro de la caja simulando flujo de energía).
+Tipografía: Los textos deben ser de un color crema suave (ej. #F5F5DC o #FFFDD0) para contrastar con el fondo oscuro y mantener el equilibrio visual.
+Botones: Deben estar perfectamente centrados dentro de la caja. Aplica una relación de aspecto o dimensiones de 25% de ancho respecto al contenedor y un tamaño de fuente de 16px.
+Estructura del CSS: Organiza el código de forma modular, separando las variables de color (:root) y dejando un espacio claramente comentado para insertar la URL de la imagen de fondo.
+Entregable: Proporcióname el código HTML y el CSS (puedes usar animaciones @keyframes para el efecto del borde).
+html:
+css:
